@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 interface Props {
   title?: string
   dateRange?: string
-  description: string
+  description?: string
   tags: string[]
 }
 
@@ -34,17 +34,19 @@ const TimelineEntry = ({ title, dateRange, description, tags }: Props) => {
       />
       <div className="flex flex-col gap-2">
         {header}
-        <p className="text-gray-600">{description}</p>
-        <div className="flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <div
-              key={tag}
-              className="whitespace-nowrap text-xs text-green-900 bg-green-200 py-1 px-2 rounded-xl"
-            >
-              {tag}
-            </div>
-          ))}
-        </div>
+        {description ? <p className="text-gray-600">{description}</p> : null}
+        {tags.length > 0 ? (
+          <div className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <div
+                key={tag}
+                className="whitespace-nowrap text-xs text-green-900 bg-green-200 py-1 px-2 rounded-xl"
+              >
+                {tag}
+              </div>
+            ))}
+          </div>
+        ) : null}
       </div>
     </li>
   )

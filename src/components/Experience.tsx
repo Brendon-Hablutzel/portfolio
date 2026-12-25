@@ -22,7 +22,7 @@ const ExperienceComponent = ({ experience }: { experience: Experience }) => (
     <OrganizationName name={experience.organization} url={experience.url} />
     <ol>
       {experience.roles.map((role) => (
-        <TimelineEntry key={role.title} {...role} />
+        <TimelineEntry key={`${role.title} ${role.dateRange}`} {...role} />
       ))}
     </ol>
   </div>

@@ -142,7 +142,7 @@ export const projects: Project[] = [
 export interface Role {
   title: string
   dateRange?: string
-  description: string
+  description?: string
   tags: string[]
 }
 
@@ -170,6 +170,26 @@ export const experiences: Experience[] = [
         dateRange: 'May 2025 - August 2025',
         description: 'Worked on cleaning up tech debt on the backend',
         tags: ['Scala'],
+      },
+    ],
+  },
+  {
+    organization: 'NC State Computer Science Department',
+    url: 'https://csc.ncsu.edu',
+    roles: [
+      {
+        title: 'Lead Teaching Assistant',
+        dateRange: 'Jan 2025 - Dec 2026',
+        description:
+          'Coordinated TAs, designed assignments, and created grading materials for multiple sections of an introductory Java-based course',
+        tags: [],
+      },
+      {
+        title: 'Teaching Assistant',
+        dateRange: 'Aug 2024 - Jan 2025',
+        description:
+          'Graded assignments, held office hours, and provided guidance for students in an introductory Java-based course',
+        tags: [],
       },
     ],
   },
@@ -216,10 +236,31 @@ export const experiences: Experience[] = [
     url: 'https://appdevncsu.notion.site/',
     roles: [
       {
+        title: 'Member',
+        dateRange: 'Aug 2026 - Dec 2026',
+        tags: [],
+      },
+      {
         title: 'President',
+        dateRange: 'Aug 2025 - Aug 2026',
         description:
           'Plan meetings, perform administrative tasks, faciliate deployment of apps by setting up and maintaining infrastructure',
         tags: ['TypeScript', 'React Native'],
+      },
+      {
+        title: 'Vice President',
+        dateRange: 'Jan 2025 - Aug 2025',
+        tags: [],
+      },
+      {
+        title: 'Treasurer',
+        dateRange: 'Aug 2024 - Jan 2025',
+        tags: [],
+      },
+      {
+        title: 'Member',
+        dateRange: 'Jan 2024 - Aug 2024',
+        tags: [],
       },
     ],
   },
