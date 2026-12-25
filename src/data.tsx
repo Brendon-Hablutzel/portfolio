@@ -182,14 +182,14 @@ export const experiences: Experience[] = [
         dateRange: 'Jan 2025 - Dec 2026',
         description:
           'Coordinated TAs, designed assignments, and created grading materials for multiple sections of an introductory Java-based course',
-        tags: [],
+        tags: ['Java'],
       },
       {
         title: 'Teaching Assistant',
         dateRange: 'Aug 2024 - Jan 2025',
         description:
           'Graded assignments, held office hours, and provided guidance for students in an introductory Java-based course',
-        tags: [],
+        tags: ['Java'],
       },
     ],
   },
@@ -244,7 +244,7 @@ export const experiences: Experience[] = [
         title: 'President',
         dateRange: 'Aug 2025 - Aug 2026',
         description:
-          'Plan meetings, perform administrative tasks, faciliate deployment of apps by setting up and maintaining infrastructure',
+          'Plan meetings, perform administrative tasks, facilitate deployment of apps by setting up and maintaining infrastructure',
         tags: ['TypeScript', 'React Native'],
       },
       {
