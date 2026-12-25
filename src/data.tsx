@@ -155,7 +155,7 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
-    organization: 'Lucid',
+    organization: 'Lucid Software',
     url: 'https://lucid.co',
     roles: [
       {
