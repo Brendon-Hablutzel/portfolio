@@ -4,6 +4,11 @@ import LinkedIn from './svg/LinkedIn'
 
 export const fullName = 'Brendon Hablutzel'
 
+export const pages = [
+  { name: 'Projects', path: '/projects' },
+  { name: 'Experience', path: '/experience' },
+]
+
 export interface Position {
   name: string
   url?: string
@@ -137,7 +142,7 @@ export const projects: Project[] = [
 export interface Role {
   title: string
   dateRange?: string
-  description: string
+  description?: string
   tags: string[]
 }
 
@@ -150,20 +155,41 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
-    organization: 'Lucid',
+    organization: 'Lucid Software',
     url: 'https://lucid.co',
     roles: [
       {
-        title: 'SWE I',
+        title: 'Software Engineer I',
         dateRange: 'August 2025 - Present',
-        description: 'Cleaning up more tech debt on the backend',
-        tags: ['Scala'],
+        description:
+          'Cleaning up more tech debt on the backend, modernizing e2e tests, and improving the build pipeline',
+        tags: ['Scala', 'TypeScript'],
       },
       {
-        title: 'SWE Intern',
+        title: 'Software Engineer Intern',
         dateRange: 'May 2025 - August 2025',
         description: 'Worked on cleaning up tech debt on the backend',
         tags: ['Scala'],
+      },
+    ],
+  },
+  {
+    organization: 'NC State Computer Science Department',
+    url: 'https://csc.ncsu.edu',
+    roles: [
+      {
+        title: 'Lead Teaching Assistant',
+        dateRange: 'Jan 2025 - Dec 2026',
+        description:
+          'Coordinated TAs, designed assignments, and created grading materials for multiple sections of an introductory Java-based course',
+        tags: ['Java'],
+      },
+      {
+        title: 'Teaching Assistant',
+        dateRange: 'Aug 2024 - Jan 2025',
+        description:
+          'Graded assignments, held office hours, and provided guidance for students in an introductory Java-based course',
+        tags: ['Java'],
       },
     ],
   },
@@ -172,7 +198,7 @@ export const experiences: Experience[] = [
     url: 'https://epichire.com',
     roles: [
       {
-        title: 'Fullstack Software Engineering Intern',
+        title: 'Fullstack Software Engineer Intern',
         dateRange: 'Jan 2025 - Apr 2025',
         description: 'Worked across the stack to develop user-facing features',
         tags: ['TypeScript', 'React', 'Next.js', 'Java', 'Spring Boot'],
@@ -184,7 +210,7 @@ export const experiences: Experience[] = [
     url: 'https://carpool.school',
     roles: [
       {
-        title: 'Backend Software Engineering Intern',
+        title: 'Backend Software Engineer Intern',
         dateRange: 'May 2024 - Aug 2024',
         description:
           'Worked with AWS backend infrastructure to build out analytics and billing features',
@@ -210,10 +236,30 @@ export const experiences: Experience[] = [
     url: 'https://appdevncsu.notion.site/',
     roles: [
       {
-        title: 'President',
-        description:
-          'Plan meetings, perform administrative tasks, faciliate deployment of apps by setting up and maintaining infrastructure',
+        title: 'Member',
+        dateRange: 'Aug 2026 - Dec 2026',
+        description: 'Developed mobile apps using React Native',
         tags: ['TypeScript', 'React Native'],
+      },
+      {
+        title: 'President',
+        dateRange: 'Aug 2025 - Aug 2026',
+        description:
+          'Planned meetings, performed administrative tasks, and facilitated deployment of apps by setting up and maintaining infrastructure',
+        tags: [],
+      },
+      {
+        title: 'Treasurer',
+        dateRange: 'Aug 2024 - Aug 2025',
+        description: 'Managed club finances and documents',
+        tags: [],
+      },
+      {
+        title: 'Member',
+        dateRange: 'Jan 2024 - Aug 2024',
+        description:
+          'Developed mobile apps for Android using Kotlin and Jetpack Compose',
+        tags: ['Kotlin'],
       },
     ],
   },

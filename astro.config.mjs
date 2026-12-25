@@ -7,6 +7,10 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  redirects: {
+    '/work': '/projects'
+  },
+
   vite: {
     plugins: [tailwindcss()]
   },
