@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { type Project, projects, tags } from '../data'
 import Header from './Header'
-import TimelineEntry from './TimelineEntry'
+import Tags from './Tags'
 import { useDebounce } from 'use-debounce'
 import { useSearchParams } from '../hooks/useSearchParams'
 
@@ -19,9 +19,10 @@ const ProjectComponent = ({ project }: { project: Project }) => (
         {project.name}
       </a>
     </h3>
-    <ul>
-      <TimelineEntry description={project.description} tags={project.tags} />
-    </ul>
+    <div className="flex flex-col gap-2">
+      <p className="text-gray-600">{project.description}</p>
+      <Tags tags={project.tags} />
+    </div>
   </div>
 )
 

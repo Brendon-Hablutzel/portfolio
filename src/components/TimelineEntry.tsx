@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Tags from './Tags'
 
 interface Props {
   title?: string
@@ -7,7 +8,7 @@ interface Props {
   tags: string[]
 }
 
-// a dotted entry under a heading, shared by the projects and experience pages
+// a dotted entry under an organization on the experience page
 const TimelineEntry = ({ title, dateRange, description, tags }: Props) => {
   let header: ReactNode = null
   if (title) {
@@ -35,18 +36,7 @@ const TimelineEntry = ({ title, dateRange, description, tags }: Props) => {
       <div className="flex flex-col gap-2">
         {header}
         {description ? <p className="text-gray-600">{description}</p> : null}
-        {tags.length > 0 ? (
-          <div className="flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <div
-                key={tag}
-                className="whitespace-nowrap text-xs text-green-900 bg-green-200 py-1 px-2 rounded-xl"
-              >
-                {tag}
-              </div>
-            ))}
-          </div>
-        ) : null}
+        {tags.length > 0 ? <Tags tags={tags} /> : null}
       </div>
     </li>
   )
