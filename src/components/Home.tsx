@@ -90,7 +90,7 @@ const Home = () => {
                 target="_blank"
                 key={idx}
                 variants={linkVariants}
-                className="flex items-center gap-2 hover:shadow-md transition-shadow duration-200 select-none text-gray-700 border border-black/20 py-2 px-3 rounded-xl"
+                className="flex items-center gap-2 text-base transition-colors duration-150 hover:bg-gray-50 select-none text-gray-700 border border-gray-200 py-2 px-3 rounded-lg"
               >
                 <span className="hidden sm:inline">{social.type}</span>
                 <div className="md:w-6 md:h-6 w-5 h-5">
@@ -101,7 +101,7 @@ const Home = () => {
             <motion.div
               key={2}
               variants={linkVariants}
-              className="flex justify-center items-center hover:shadow-lg transition-shadow duration-200 hover:cursor-pointer text-white bg-black rounded-xl font-light"
+              className="flex justify-center items-center transition-colors duration-150 hover:cursor-pointer text-white bg-gray-900 hover:bg-gray-800/95 rounded-lg text-base"
             >
               <a
                 href="/work"

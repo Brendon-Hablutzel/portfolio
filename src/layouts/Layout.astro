@@ -1,25 +1,65 @@
 ---
 import '../styles/global.css'
+import PageScrollbar from '../components/PageScrollbar'
+import ThemeToggle from '../components/ThemeToggle'
 import { ClientRouter } from 'astro:transitions'
 
 interface Props {
   title: string
   description?: string
+  // set on pages whose header holds the theme switch itself
+  hasHeader?: boolean
 }
 
-const { title, description } = Astro.props
+const { title, description, hasHeader = false } = Astro.props
 ---
 
-<html lang="en" class="scroll-smooth" style="scrollbar-gutter: stable;">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {description && <meta name="description" content={description} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <title>{title}</title>
+    <script is:inline>
+      // apply the theme before first paint to avoid a flash of the wrong colors
+      ;(() => {
+        const applyTheme = () => {
+          const preference = localStorage.getItem('theme')
+          const systemDark = window.matchMedia(
+            '(prefers-color-scheme: dark)'
+          ).matches
+          const dark =
+            preference === 'dark' || (preference !== 'light' && systemDark)
+
+          document.documentElement.classList.toggle('dark', dark)
+        }
+
+        applyTheme()
+
+        // page transitions replace the attributes on <html>, so apply it again
+        document.addEventListener('astro:after-swap', applyTheme)
+      })()
+    </script>
     <ClientRouter fallback="none" />
   </head>
   <body>
     <slot />
+    <PageScrollbar client:load />
+
+    <!-- sits in the right margin when there is one, and floats in a corner when there isn't -->
+    {
+      !hasHeader && (
+        <div class="fixed bottom-4 left-4 z-30 lg:top-4 lg:right-4 lg:bottom-auto lg:left-auto">
+          <ThemeToggle client:only="react" />
+        </div>
+      )
+    }
   </body>
 </html>

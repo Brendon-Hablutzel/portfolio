@@ -1,19 +1,44 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-/* Minimal scrollbar styling */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Dark mode redefines the palette, so existing color utilities adapt on their own.
+   Here "white" is the page surface, "black" is the ink, and the gray scale runs
+   from dark to light. */
+.dark {
+  color-scheme: dark;
+
+  --color-white: #111316;
+  --color-black: #f3f4f6;
+
+  --color-gray-50: #191c21;
+  --color-gray-100: #23272e;
+  --color-gray-200: #30353e;
+  --color-gray-300: #454b56;
+  --color-gray-400: #7d8491;
+  --color-gray-500: #9aa1ac;
+  --color-gray-600: #b9bec7;
+  --color-gray-700: #d1d5db;
+  --color-gray-800: #e5e7eb;
+  --color-gray-900: #f3f4f6;
+
+  --color-green-200: #16351f;
+  --color-green-900: #bbf7d0;
+}
+
+.dark body {
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+/* The native page scrollbar takes up layout space and shifts content when it
+   appears or disappears. Hide it; PageScrollbar draws an overlay one instead. */
+html {
+  scrollbar-width: none;
+}
+
 html::-webkit-scrollbar {
-  width: 8px;
-}
-
-html::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-html::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 4px;
-}
-
-html::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.3);
+  display: none;
 }
