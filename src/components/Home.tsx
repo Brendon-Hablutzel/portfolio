@@ -1,4 +1,4 @@
-import { currentPositions, fullName, pages, socials } from '../data'
+import { currentPositions, fullName, socials } from '../data'
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
@@ -99,35 +99,6 @@ const Home = () => {
               </motion.a>
             ))}
           </motion.div>
-          <motion.nav
-            className="flex gap-6"
-            initial={{ opacity: 0, y: 10 }}
-            animate={
-              isReady
-                ? {
-                    opacity: 1,
-                    y: 0,
-                    transition: { duration: 0.25, delay: 0.65 },
-                  }
-                : { opacity: 0, y: 10 }
-            }
-          >
-            {pages.map((page) => (
-              <a
-                key={page.path}
-                href={page.path}
-                className="group text-base text-gray-600 transition-colors duration-150 hover:text-gray-900"
-              >
-                {page.name}{' '}
-                <span
-                  aria-hidden="true"
-                  className="inline-block transition-transform duration-150 group-hover:translate-x-0.5"
-                >
-                  →
-                </span>
-              </a>
-            ))}
-          </motion.nav>
         </div>
       </div>
     </div>
