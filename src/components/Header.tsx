@@ -4,7 +4,7 @@ import useScrollPosition from '../hooks/useScrollPosition'
 import ThemeToggle from './ThemeToggle'
 
 const PAGES = [
-  { name: 'Projects', path: '/work' },
+  { name: 'Projects', path: '/projects' },
   { name: 'Experience', path: '/experience' },
 ]
 

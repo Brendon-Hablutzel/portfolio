@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { education, type Experience, experiences } from '../data'
 import Header from './Header'
+import TimelineEntry from './TimelineEntry'
 
 const variants = {
   initial: { opacity: 0 },
@@ -21,38 +22,7 @@ const ExperienceComponent = ({ experience }: { experience: Experience }) => (
     <OrganizationName name={experience.organization} url={experience.url} />
     <ol>
       {experience.roles.map((role) => (
-        <li key={role.title} className="group relative pl-6 pb-6 last:pb-0">
-          {/* the dot, and the line joining it to the next role */}
-          <span
-            aria-hidden="true"
-            className="absolute left-0 top-2 h-2 w-2 rounded-full bg-gray-400"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute left-[3.5px] top-5 -bottom-1 w-px bg-gray-300 group-last:hidden"
-          />
-          <div className="flex flex-col gap-2">
-            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <h4 className="font-medium">{role.title}</h4>
-              {role.dateRange ? (
-                <p className="text-sm text-gray-500 whitespace-nowrap">
-                  {role.dateRange}
-                </p>
-              ) : null}
-            </div>
-            <p className="text-gray-600">{role.description}</p>
-            <div className="flex flex-wrap gap-2">
-              {role.tags.map((tag) => (
-                <div
-                  key={tag}
-                  className="whitespace-nowrap text-xs text-green-900 bg-green-200 py-1 px-2 rounded-xl"
-                >
-                  {tag}
-                </div>
-              ))}
-            </div>
-          </div>
-        </li>
+        <TimelineEntry key={role.title} {...role} />
       ))}
     </ol>
   </div>
@@ -70,9 +40,6 @@ const ExperiencePage = () => {
       <Header />
       <main className="w-[90%] max-w-200 mt-10 mb-20">
         <section>
-          <h2 className="text-sm uppercase tracking-wide text-gray-500 mb-8">
-            Experience
-          </h2>
           {experiences.map((experience) => (
             <div key={experience.organization}>
               <ExperienceComponent experience={experience} />

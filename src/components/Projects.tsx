@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { type Project, projects, tags } from '../data'
 import Header from './Header'
+import TimelineEntry from './TimelineEntry'
 import { useDebounce } from 'use-debounce'
 import { useSearchParams } from '../hooks/useSearchParams'
 
@@ -11,34 +12,23 @@ const variants = {
   exit: { opacity: 0, transition: { duration: 0.2 } },
 }
 
-const ProjectComponent = ({ project }: { project: Project }) => {
-  return (
-    <div className="flex flex-col gap-2">
-      <h2 className="font-medium text-2xl">
-        <a href={project.url} target="_blank" className="hover:underline">
-          {project.name}
-        </a>
-      </h2>
-      {/* TODO: perhaps tracking-wide */}
-      <h3 className="text-gray-600">{project.description}</h3>
-      <div className="flex justify-start gap-2 overflow-x-auto max-w-full pb-2">
-        {project.tags.map((tag, idx) => (
-          <div
-            key={idx}
-            className="whitespace-nowrap text-xs text-green-900 bg-green-200 w-fit py-1 px-2 rounded-xl"
-          >
-            {tag}
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
+const ProjectComponent = ({ project }: { project: Project }) => (
+  <div className="flex flex-col gap-4">
+    <h3 className="font-medium text-2xl">
+      <a href={project.url} target="_blank" className="hover:underline">
+        {project.name}
+      </a>
+    </h3>
+    <ul>
+      <TimelineEntry description={project.description} tags={project.tags} />
+    </ul>
+  </div>
+)
 
 const SEARCH_QUERY_PARAM = 'search'
 const TAG_QUERY_PARAM = 'tag'
 
-const Works = () => {
+const Projects = () => {
   const [searchParams, setSearchParams] = useSearchParams()
 
   const updateParams = (updater: (params: URLSearchParams) => void) => {
@@ -142,7 +132,7 @@ const Works = () => {
       exit="exit"
     >
       <Header />
-      <div className="w-[90%] max-w-200 mt-5 sm:mt-10">
+      <main className="w-[90%] max-w-200 mt-5 sm:mt-10 mb-20">
         <div className="mb-3 bg-white py-4">
           <div className="flex justify-between gap-2 mb-3">
             <input
@@ -196,15 +186,14 @@ const Works = () => {
                 transition={{ duration: 0.3 }}
               >
                 <ProjectComponent project={project} />
-                <hr className="mb-10 text-gray-300 my-10" />
+                <hr className="text-gray-300 my-10" />
               </motion.div>
             ))}
           </AnimatePresence>
         </div>
-      </div>
-      <div className="mb-20"></div>
+      </main>
     </motion.div>
   )
 }
 
-export default Works
+export default Projects

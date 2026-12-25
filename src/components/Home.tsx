@@ -104,7 +104,7 @@ const Home = () => {
               className="flex justify-center items-center transition-colors duration-150 hover:cursor-pointer text-white bg-gray-900 hover:bg-gray-800/95 rounded-lg text-base"
             >
               <a
-                href="/work"
+                href="/projects"
                 className="h-full w-full text-center flex items-center px-3 py-2"
               >
                 Projects
