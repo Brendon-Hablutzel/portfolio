@@ -159,13 +159,14 @@ export const experiences: Experience[] = [
     url: 'https://lucid.co',
     roles: [
       {
-        title: 'SWE I',
+        title: 'Software Engineer I',
         dateRange: 'August 2025 - Present',
-        description: 'Cleaning up more tech debt on the backend',
-        tags: ['Scala'],
+        description:
+          'Cleaning up more tech debt on the backend, modernizing e2e tests, and improving the build pipeline',
+        tags: ['Scala', 'TypeScript'],
       },
       {
-        title: 'SWE Intern',
+        title: 'Software Engineer Intern',
         dateRange: 'May 2025 - August 2025',
         description: 'Worked on cleaning up tech debt on the backend',
         tags: ['Scala'],
@@ -177,7 +178,7 @@ export const experiences: Experience[] = [
     url: 'https://epichire.com',
     roles: [
       {
-        title: 'Fullstack Software Engineering Intern',
+        title: 'Fullstack Software Engineer Intern',
         dateRange: 'Jan 2025 - Apr 2025',
         description: 'Worked across the stack to develop user-facing features',
         tags: ['TypeScript', 'React', 'Next.js', 'Java', 'Spring Boot'],
@@ -189,7 +190,7 @@ export const experiences: Experience[] = [
     url: 'https://carpool.school',
     roles: [
       {
-        title: 'Backend Software Engineering Intern',
+        title: 'Backend Software Engineer Intern',
         dateRange: 'May 2024 - Aug 2024',
         description:
           'Worked with AWS backend infrastructure to build out analytics and billing features',
@@ -221,20 +222,6 @@ export const experiences: Experience[] = [
         tags: ['TypeScript', 'React Native'],
       },
     ],
-  },
-]
-
-export interface Education {
-  school: string
-  url: string
-  program: string
-}
-
-export const education: Education[] = [
-  {
-    school: 'NC State',
-    url: 'https://csc.ncsu.edu',
-    program: 'Computer Science',
   },
 ]
 

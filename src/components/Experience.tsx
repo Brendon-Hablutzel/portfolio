@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { education, type Experience, experiences } from '../data'
+import { type Experience, experiences } from '../data'
 import Header from './Header'
 import TimelineEntry from './TimelineEntry'
 
@@ -40,21 +40,12 @@ const ExperiencePage = () => {
       <Header />
       <main className="w-[90%] max-w-200 mt-10 mb-20">
         <section>
-          {experiences.map((experience) => (
+          {experiences.map((experience, idx) => (
             <div key={experience.organization}>
               <ExperienceComponent experience={experience} />
-              <hr className="text-gray-300 my-10" />
-            </div>
-          ))}
-        </section>
-        <section>
-          <h2 className="text-sm uppercase tracking-wide text-gray-500 mb-8">
-            Education
-          </h2>
-          {education.map((entry) => (
-            <div key={entry.school} className="flex flex-col gap-2">
-              <OrganizationName name={entry.school} url={entry.url} />
-              <p className="text-gray-600">{entry.program}</p>
+              {idx < experiences.length - 1 ? (
+                <hr className="text-gray-300 my-10" />
+              ) : null}
             </div>
           ))}
         </section>
