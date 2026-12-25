@@ -1,12 +1,7 @@
 import { useEffect, useState } from 'react'
-import { fullName, socials } from '../data'
+import { fullName, pages, socials } from '../data'
 import useScrollPosition from '../hooks/useScrollPosition'
 import ThemeToggle from './ThemeToggle'
-
-const PAGES = [
-  { name: 'Projects', path: '/projects' },
-  { name: 'Experience', path: '/experience' },
-]
 
 const Header = () => {
   const scrollPositionY = useScrollPosition()
@@ -18,7 +13,7 @@ const Header = () => {
   }, [])
   const mounted = currentPath !== undefined
 
-  const links = PAGES.map((page) => (
+  const links = pages.map((page) => (
     <a
       key={page.path}
       href={page.path}

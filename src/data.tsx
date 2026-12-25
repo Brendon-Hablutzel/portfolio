@@ -4,6 +4,11 @@ import LinkedIn from './svg/LinkedIn'
 
 export const fullName = 'Brendon Hablutzel'
 
+export const pages = [
+  { name: 'Projects', path: '/projects' },
+  { name: 'Experience', path: '/experience' },
+]
+
 export interface Position {
   name: string
   url?: string
