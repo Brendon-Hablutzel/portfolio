@@ -238,28 +238,26 @@ export const experiences: Experience[] = [
       {
         title: 'Member',
         dateRange: 'Aug 2026 - Dec 2026',
+        description: 'Developed mobile apps using React Native',
         tags: [],
       },
       {
         title: 'President',
         dateRange: 'Aug 2025 - Aug 2026',
         description:
-          'Plan meetings, perform administrative tasks, facilitate deployment of apps by setting up and maintaining infrastructure',
+          'Planned meetings, performed administrative tasks, and facilitated deployment of apps by setting up and maintaining infrastructure',
         tags: ['TypeScript', 'React Native'],
       },
       {
-        title: 'Vice President',
-        dateRange: 'Jan 2025 - Aug 2025',
-        tags: [],
-      },
-      {
         title: 'Treasurer',
-        dateRange: 'Aug 2024 - Jan 2025',
+        dateRange: 'Aug 2024 - Aug 2025',
+        description: 'Managed club finances and documents',
         tags: [],
       },
       {
         title: 'Member',
         dateRange: 'Jan 2024 - Aug 2024',
+        description: 'Developed mobile apps using React Native',
         tags: [],
       },
     ],
