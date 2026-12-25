@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { fullName, type Project, projects, socials, tags } from '../data'
-import ThemeToggle from './ThemeToggle'
-import useScrollPosition from '../hooks/useScrollPosition'
+import { type Project, projects, tags } from '../data'
+import Header from './Header'
 import { useDebounce } from 'use-debounce'
 import { useSearchParams } from '../hooks/useSearchParams'
 
@@ -134,12 +133,6 @@ const Works = () => {
     return selectedProjects
   }, [selectedTagsSet, debouncedSearchQuery])
 
-  const scrollPositionY = useScrollPosition()
-
-  // the switch reads the saved theme, which only exists in the browser
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
-
   return (
     <motion.div
       className={`flex flex-col items-center min-h-screen w-full`}
@@ -148,35 +141,7 @@ const Works = () => {
       animate="animate"
       exit="exit"
     >
-      <div
-        className={`sticky top-0 z-20 p-2 px-4 flex justify-between w-full bg-white transition-shadow duration-200 ${scrollPositionY > 0 ? 'shadow-md' : ''}`}
-      >
-        <div className="flex items-center">
-          {/* <a href="/" className="group transition duration-300"> */}
-          <a href="/">
-            <h2 className="text-lg font-medium">{fullName}</h2>
-            {/* <span className="block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-black"></span> */}
-          </a>
-        </div>
-        <div className="flex justify-between gap-2">
-          {socials.map((social, idx) => (
-            <a
-              key={idx}
-              href={social.url}
-              target="_blank"
-              className="text-sm transition-colors duration-150 hover:bg-gray-50 select-none text-gray-700 flex items-center gap-2 border border-gray-200 py-1.5 px-3 rounded-lg"
-            >
-              <span className="hidden sm:inline">{social.type}</span>
-              <div className="w-5 h-5">{social.iconComponent}</div>
-            </a>
-          ))}
-        </div>
-
-        {/* part of the header so that they bounce together when scrolling past the top */}
-        <div className="fixed bottom-4 left-4 lg:absolute lg:top-full lg:mt-4 lg:right-4 lg:bottom-auto lg:left-auto">
-          {mounted && <ThemeToggle />}
-        </div>
-      </div>
+      <Header />
       <div className="w-[90%] max-w-200 mt-5 sm:mt-10">
         <div className="mb-3 bg-white py-4">
           <div className="flex justify-between gap-2 mb-3">

@@ -219,6 +219,20 @@ export const experiences: Experience[] = [
   },
 ]
 
+export interface Education {
+  school: string
+  url: string
+  program: string
+}
+
+export const education: Education[] = [
+  {
+    school: 'NC State',
+    url: 'https://csc.ncsu.edu',
+    program: 'Computer Science',
+  },
+]
+
 export const tags = [
   'TypeScript',
   'React',
