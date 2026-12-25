@@ -41,26 +41,19 @@ export const socials: Social[] = [
   },
 ]
 
-export const workTypes = ['project', 'experience', 'other'] as const
-export type WorkType = (typeof workTypes)[number]
-
-export interface Work {
+export interface Project {
   name: string
-  dateRange?: string
   url: string
   description: string
-  type: WorkType
   tags: string[]
 }
 
-export const works: Work[] = [
-  // projects:
+export const projects: Project[] = [
   {
     name: 'NC State Library Busyness Tracker',
     url: 'https://lib-occupancy.brendonhab.com/',
     description:
       'Full stack web app for monitoring and predicting occupancy at the NC state libraries',
-    type: 'project',
     tags: ['AWS', 'TypeScript', 'React', 'Python', 'Tailwindcss'],
   },
   {
@@ -68,7 +61,6 @@ export const works: Work[] = [
     url: 'https://crates.io/crates/rusty-sonos',
     description:
       'Rust crate that allows users to directly interact with Sonos speakers via the API they expose to the local network',
-    type: 'project',
     tags: ['Rust'],
   },
   {
@@ -76,14 +68,12 @@ export const works: Work[] = [
     url: 'https://tally.brendonhab.com',
     description:
       'A dashboard for visualizing and summarizing personal NC State dining plan usage',
-    type: 'project',
     tags: ['TypeScript', 'React', 'Tailwindcss'],
   },
   {
     name: 'Seg UI',
     url: 'https://seg-ui.brendonhab.com/',
     description: 'Full stack web app for general asynchronous image processing',
-    type: 'project',
     tags: [
       'AWS',
       'TypeScript',
@@ -99,21 +89,18 @@ export const works: Work[] = [
     url: 'https://github.com/Brendon-Hablutzel/rpi-eink-dashboard',
     description:
       'Python application that fetches and aggregates data, then renders it on an E-Ink dashboard via a Raspberry Pi',
-    type: 'project',
     tags: ['Python'],
   },
   {
     name: 'Argus',
     url: 'https://chromewebstore.google.com/detail/argus/cimaimabdfdmmmoncbjoolchanmmellc',
     description: 'A chrome extension for monitoring website usage',
-    type: 'project',
     tags: ['Scala', 'React', 'TypeScript', 'Docker'],
   },
   {
     name: 'Hermes',
     url: 'https://github.com/Brendon-Hablutzel/hermes',
     description: 'Full stack web app for real-time infrastructure monitoring',
-    type: 'project',
     tags: [
       'Go',
       'Docker',
@@ -129,16 +116,13 @@ export const works: Work[] = [
     url: 'https://github.com/NCSU-App-Development-Club/ncsuguessr',
     description:
       'React Native-based, geoguessr-inspired mobile game for locations at NC State',
-    type: 'project',
     tags: ['TypeScript', 'React Native', 'AWS'],
   },
-
   {
     name: 'Rust Crate for wit.ai',
     url: 'https://crates.io/crates/wit_ai_rs',
     description:
       'Rust crate that provides access to the API for wit.ai, a cloud-based NLP service by Meta',
-    type: 'project',
     tags: ['Rust'],
   },
   {
@@ -146,60 +130,92 @@ export const works: Work[] = [
     url: 'https://pypi.org/project/ncsu-courses/',
     description:
       "Python library that scrapes NC State's website to provide data about current and past course offerings",
-    type: 'project',
     tags: ['Python'],
   },
-  // experiences
+]
+
+export interface Role {
+  title: string
+  dateRange?: string
+  description: string
+  tags: string[]
+}
+
+export interface Experience {
+  organization: string
+  url: string
+  // newest first
+  roles: Role[]
+}
+
+export const experiences: Experience[] = [
   {
-    name: 'SWE I @ Lucid',
-    dateRange: 'August 2025 - Present',
+    organization: 'Lucid',
     url: 'https://lucid.co',
-    description: 'Cleaning up more tech debt on the backend',
-    type: 'experience',
-    tags: ['Scala'],
+    roles: [
+      {
+        title: 'SWE I',
+        dateRange: 'August 2025 - Present',
+        description: 'Cleaning up more tech debt on the backend',
+        tags: ['Scala'],
+      },
+      {
+        title: 'SWE Intern',
+        dateRange: 'May 2025 - August 2025',
+        description: 'Worked on cleaning up tech debt on the backend',
+        tags: ['Scala'],
+      },
+    ],
   },
   {
-    name: 'SWE Intern @ Lucid',
-    dateRange: 'May 2025 - August 2025',
-    url: 'https://lucid.co',
-    description: 'Worked on cleaning up tech debt on the backend',
-    type: 'experience',
-    tags: ['Scala'],
-  },
-  {
-    name: 'Fullstack Software Engineering Intern @ Epic Hire',
-    dateRange: 'Jan 2025 - Apr 2025',
+    organization: 'Epic Hire',
     url: 'https://epichire.com',
-    description: 'Worked across the stack to develop user-facing features',
-    type: 'experience',
-    tags: ['TypeScript', 'React', 'Next.js', 'Java', 'Spring Boot'],
+    roles: [
+      {
+        title: 'Fullstack Software Engineering Intern',
+        dateRange: 'Jan 2025 - Apr 2025',
+        description: 'Worked across the stack to develop user-facing features',
+        tags: ['TypeScript', 'React', 'Next.js', 'Java', 'Spring Boot'],
+      },
+    ],
   },
   {
-    name: 'Backend Software Engineering Intern @ Carpool.School',
-    dateRange: 'May 2024 - Aug 2024',
+    organization: 'Carpool.School',
     url: 'https://carpool.school',
-    description:
-      'Worked with AWS backend infrastructure to build out analytics and billing features',
-    type: 'experience',
-    tags: ['AWS', 'TypeScript'],
+    roles: [
+      {
+        title: 'Backend Software Engineering Intern',
+        dateRange: 'May 2024 - Aug 2024',
+        description:
+          'Worked with AWS backend infrastructure to build out analytics and billing features',
+        tags: ['AWS', 'TypeScript'],
+      },
+    ],
   },
   {
-    name: 'Software Development Researcher @ NC State ArgLab',
-    dateRange: 'Jan 2024 - Dec 2024',
+    organization: 'NC State ArgLab',
     url: 'https://research.csc.ncsu.edu/arglab/',
-    description:
-      'Worked on improving performance for the Python backend for a real-time system',
-    type: 'experience',
-    tags: ['Python'],
+    roles: [
+      {
+        title: 'Software Development Researcher',
+        dateRange: 'Jan 2024 - Dec 2024',
+        description:
+          'Worked on improving performance for the Python backend for a real-time system',
+        tags: ['Python'],
+      },
+    ],
   },
-  // others
   {
-    name: 'President of NC State App Development Club',
+    organization: 'NC State App Development Club',
     url: 'https://appdevncsu.notion.site/',
-    description:
-      'Plan meetings, perform administrative tasks, faciliate deployment of apps by setting up and maintaining infrastructure',
-    type: 'other',
-    tags: ['TypeScript', 'React Native'],
+    roles: [
+      {
+        title: 'President',
+        description:
+          'Plan meetings, perform administrative tasks, faciliate deployment of apps by setting up and maintaining infrastructure',
+        tags: ['TypeScript', 'React Native'],
+      },
+    ],
   },
 ]
 

@@ -1,14 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import {
-  fullName,
-  socials,
-  tags,
-  type Work,
-  works,
-  type WorkType,
-  workTypes,
-} from '../data'
+import { fullName, type Project, projects, socials, tags } from '../data'
 import ThemeToggle from './ThemeToggle'
 import useScrollPosition from '../hooks/useScrollPosition'
 import { useDebounce } from 'use-debounce'
@@ -20,23 +12,18 @@ const variants = {
   exit: { opacity: 0, transition: { duration: 0.2 } },
 }
 
-const WorkComponent = ({ work }: { work: Work }) => {
+const ProjectComponent = ({ project }: { project: Project }) => {
   return (
     <div className="flex flex-col gap-2">
-      <div>
-        <h2 className={`font-medium text-2xl ${work.dateRange ? 'mb-1' : ''}`}>
-          <a href={work.url} target="_blank" className="hover:underline">
-            {work.name}
-          </a>
-        </h2>
-        {work.dateRange ? (
-          <h3 className="text-sm text-gray-500">{work.dateRange}</h3>
-        ) : null}
-      </div>
+      <h2 className="font-medium text-2xl">
+        <a href={project.url} target="_blank" className="hover:underline">
+          {project.name}
+        </a>
+      </h2>
       {/* TODO: perhaps tracking-wide */}
-      <h3 className="text-gray-600">{work.description}</h3>
+      <h3 className="text-gray-600">{project.description}</h3>
       <div className="flex justify-start gap-2 overflow-x-auto max-w-full pb-2">
-        {work.tags.map((tag, idx) => (
+        {project.tags.map((tag, idx) => (
           <div
             key={idx}
             className="whitespace-nowrap text-xs text-green-900 bg-green-200 w-fit py-1 px-2 rounded-xl"
@@ -50,7 +37,6 @@ const WorkComponent = ({ work }: { work: Work }) => {
 }
 
 const SEARCH_QUERY_PARAM = 'search'
-const TYPE_QUERY_PARAM = 'type'
 const TAG_QUERY_PARAM = 'tag'
 
 const Works = () => {
@@ -74,9 +60,6 @@ const Works = () => {
 
   const setSearchQueryParam = (value: string) =>
     updateSearchParams(SEARCH_QUERY_PARAM, value)
-
-  const setTypeQueryParam = (value: string) =>
-    updateSearchParams(TYPE_QUERY_PARAM, value)
 
   const removeTagQueryParam = (valueToRemove: string) => {
     updateParams((params) => {
@@ -104,13 +87,6 @@ const Works = () => {
   )
   const [debouncedSearchQuery] = useDebounce(searchQuery, 200)
 
-  const [selectedType, setSelectedType] = useState<WorkType | ''>(() => {
-    const typeParam = searchParams.get(TYPE_QUERY_PARAM)
-    return typeParam && workTypes.includes(typeParam as WorkType)
-      ? (typeParam as WorkType)
-      : ''
-  })
-
   const [selectedTags, setSelectedTags] = useState(() => {
     const paramTags = searchParams.getAll(TAG_QUERY_PARAM)
     return Object.fromEntries(tags.map((tag) => [tag, paramTags.includes(tag)]))
@@ -118,13 +94,6 @@ const Works = () => {
 
   useEffect(() => {
     setSearchQuery(searchParams.get(SEARCH_QUERY_PARAM) ?? '')
-
-    const typeParam = searchParams.get(TYPE_QUERY_PARAM)
-    setSelectedType(
-      typeParam && workTypes.includes(typeParam as WorkType)
-        ? (typeParam as WorkType)
-        : ''
-    )
 
     const paramTags = searchParams.getAll(TAG_QUERY_PARAM)
     setSelectedTags(
@@ -142,31 +111,28 @@ const Works = () => {
     [selectedTags]
   )
 
-  const selectedWorks = useMemo(() => {
-    let selectedWorks = works
-
-    if (selectedType) {
-      selectedWorks = selectedWorks.filter((work) => work.type === selectedType)
-    }
+  const selectedProjects = useMemo(() => {
+    let selectedProjects = projects
 
     // TODO: should selected tags be 'and' or 'or'
     if (selectedTagsSet.size > 0) {
-      selectedWorks = selectedWorks.filter(
-        (work) => work.tags.filter((tag) => selectedTagsSet.has(tag)).length > 0
+      selectedProjects = selectedProjects.filter(
+        (project) =>
+          project.tags.filter((tag) => selectedTagsSet.has(tag)).length > 0
       )
     }
 
     if (debouncedSearchQuery) {
       const normalizedSearchQuery = debouncedSearchQuery.toLowerCase().trim()
-      selectedWorks = selectedWorks.filter(
-        (work) =>
-          work.name.toLowerCase().includes(normalizedSearchQuery) ||
-          work.description.toLowerCase().includes(normalizedSearchQuery)
+      selectedProjects = selectedProjects.filter(
+        (project) =>
+          project.name.toLowerCase().includes(normalizedSearchQuery) ||
+          project.description.toLowerCase().includes(normalizedSearchQuery)
       )
     }
 
-    return selectedWorks
-  }, [selectedTagsSet, debouncedSearchQuery, selectedType])
+    return selectedProjects
+  }, [selectedTagsSet, debouncedSearchQuery])
 
   const scrollPositionY = useScrollPosition()
 
@@ -223,33 +189,6 @@ const Works = () => {
               }}
               className="flex-1 text-base sm:text-sm py-2 px-3 rounded-lg border border-gray-200 min-w-20 focus:outline-none focus:ring-1 focus:ring-gray-300"
             />
-            {/* the native arrow ignores padding, so draw one */}
-            <div className="relative flex">
-              <select
-                className="appearance-none text-sm text-gray-700 border border-gray-200 rounded-lg py-2 pl-3 pr-9 hover:cursor-pointer hover:bg-gray-50"
-                value={selectedType}
-                onChange={(e) => {
-                  setTypeQueryParam(e.target.value)
-                }}
-              >
-                <option value="">All</option>
-                <option value="project">Projects</option>
-                <option value="experience">Experience</option>
-                <option value="other">Other</option>
-              </select>
-              <svg
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </div>
           </div>
           <div className="flex justify-start gap-2 overflow-x-auto pb-5 max-w-full">
             {Object.entries(selectedTags).map((tagEntry, idx) => {
@@ -282,16 +221,16 @@ const Works = () => {
         </div>
         <div>
           <AnimatePresence>
-            {selectedWorks.map((work) => (
+            {selectedProjects.map((project) => (
               <motion.div
-                key={work.name}
+                key={project.name}
                 layout
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, transition: { duration: 0.15 } }}
                 transition={{ duration: 0.3 }}
               >
-                <WorkComponent work={work} />
+                <ProjectComponent project={project} />
                 <hr className="mb-10 text-gray-300 my-10" />
               </motion.div>
             ))}
