@@ -98,6 +98,18 @@ const Home = () => {
                 </div>
               </motion.a>
             ))}
+            <motion.div
+              key={2}
+              variants={linkVariants}
+              className="flex justify-center items-center transition-colors duration-150 hover:cursor-pointer text-white bg-gray-900 hover:bg-gray-800/95 rounded-lg text-base"
+            >
+              <a
+                href="/experience"
+                className="h-full w-full text-center flex items-center px-3 py-2"
+              >
+                See my experience →
+              </a>
+            </motion.div>
           </motion.div>
         </div>
       </div>
